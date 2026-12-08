@@ -2329,18 +2329,43 @@ img {
 
   .about-content > p { font-size: 12px; }
 
+  /* MOBILE SERVICE TABS - SWIPE CAROUSEL */
+
   .service-tabs {
+    display: flex;
     justify-content: flex-start;
-    overflow-x: auto;
+    gap: 12px;
     flex-wrap: nowrap;
-    padding-bottom: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 8px 17px 14px 0;
     margin-right: -17px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .service-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .service-tab {
-    flex-shrink: 0;
-    padding: 10px 16px;
-    font-size: 10px;
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    padding: 11px 19px;
+    font-size: 11px;
+    border-radius: 30px;
+    transition: all .25s ease;
+  }
+
+  .service-tab.active {
+    background: var(--navy);
+    color: white;
+    border-color: var(--navy);
+    box-shadow: 0 5px 15px rgba(16,43,70,.15);
   }
 
   .services-grid,
