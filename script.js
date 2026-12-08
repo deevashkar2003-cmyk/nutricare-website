@@ -65,6 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // HEADER SCROLL EFFECT
   const header = document.getElementById("header");
 
+  // BACK TO TOP
+  const backToTop = document.getElementById("backToTop");
+
   function handleScroll() {
     if (header) {
       header.classList.toggle("scrolled", window.scrollY > 30);
@@ -74,9 +77,6 @@ document.addEventListener("DOMContentLoaded", () => {
       backToTop.classList.toggle("visible", window.scrollY > 450);
     }
   }
-
-  // BACK TO TOP
-  const backToTop = document.getElementById("backToTop");
 
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
@@ -215,27 +215,16 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSlider();
   }
 
-  // VIDEO PLAY BUTTON
+  // VIDEO PLAYER
   const video = document.querySelector(".nutrition-video");
-  const videoOverlay = document.querySelector(".video-overlay");
-  const videoPlayButton = document.querySelector(".video-play-btn");
 
-  if (video && videoOverlay && videoPlayButton) {
-    videoPlayButton.addEventListener("click", async () => {
-      try {
-        await video.play();
-        videoOverlay.classList.add("hidden");
-      } catch (error) {
-        console.error("Video could not play:", error);
-      }
+  if (video) {
+    video.addEventListener("error", () => {
+      console.error("Video error:", video.error);
     });
 
-    video.addEventListener("pause", () => {
-      videoOverlay.classList.remove("hidden");
-    });
-
-    video.addEventListener("ended", () => {
-      videoOverlay.classList.remove("hidden");
+    video.addEventListener("loadedmetadata", () => {
+      console.log("Video duration:", video.duration);
     });
   }
 
